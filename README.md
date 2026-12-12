@@ -7,6 +7,8 @@
 ![NetBeans](https://img.shields.io/badge/NetBeans-1B6AC6?style=for-the-badge&logo=apache-netbeans-ide&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Em%20Constru%C3%A7%C3%A3o-yellow?style=for-the-badge)
 
+[![testes](https://github.com/sangaletti35-ops/aplicativos-java-swing/actions/workflows/testes.yml/badge.svg)](https://github.com/sangaletti35-ops/aplicativos-java-swing/actions/workflows/testes.yml)
+
 </div>
 
 ## ☕ Sobre o Repositório
@@ -21,19 +23,23 @@ Aqui você encontra aplicações construídas com **Java Swing** no **NetBeans**
 
 ## 📂 Projetos
 
-Cada pasta deste repositório contém um projeto independente, com seu próprio código-fonte pronto para ser aberto no NetBeans.
+Cada pasta deste repositório contém um projeto independente, pronto para ser aberto no NetBeans.
+
+| Projeto | O que faz | Destaques |
+|---|---|---|
+| [🧙 Painel do Personagem RPG](painel-personagem-rpg/) | Cria um personagem de RPG e calcula Vida e Ataque conforme classe, raça, nível e item raro | `JComboBox`, `JSlider`, `JCheckBox`, regras separadas da tela, 30 testes automatizados |
 
 Os projetos vão sendo adicionados gradualmente, conforme novos exercícios e desafios são desenvolvidos ao longo do curso.
-
-> 📌 Navegue pelas pastas acima para conhecer cada aplicação.
 
 ---
 
 ## 🛠️ Tecnologias e Ferramentas
 
-- **Java** (JDK)
+- **Java 17+** (JDK)
 - **Java Swing** — construção de interfaces gráficas
 - **Apache NetBeans IDE**
+- **Maven** + **JUnit** — build e testes automatizados
+- **GitHub Actions** — os testes rodam a cada push, no Java 17 e no 25
 - Lógica de programação aplicada: estruturas condicionais, `switch`, laços e manipulação de eventos
 
 ---
@@ -41,9 +47,10 @@ Os projetos vão sendo adicionados gradualmente, conforme novos exercícios e de
 ## 🚀 Como Executar
 
 1. Clone este repositório ou baixe a pasta do projeto desejado.
-2. Abra o projeto no **Apache NetBeans**.
-3. Localize a classe principal (arquivo `.java` com o método `main`).
-4. Execute com **Run** ou `Shift + F6`.
+2. No **Apache NetBeans**, use **File → Open Project** e escolha a pasta do projeto (ela é um projeto Maven).
+3. Execute com **Run Project** (`F6`).
+
+Pelo terminal, dentro da pasta do projeto: `./mvnw verify` (no Windows, `mvnw.cmd verify`) compila, roda os testes e gera o `.jar`. Cada projeto explica no próprio README como executá-lo.
 
 ---
 
