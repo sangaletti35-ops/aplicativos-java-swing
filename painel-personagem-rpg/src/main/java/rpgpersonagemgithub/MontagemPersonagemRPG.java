@@ -1,14 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package rpgpersonagemgithub;
 
 import javax.swing.JOptionPane;
 
 /**
+ * Tela do criador de personagem: lê as escolhas do jogador e mostra o resumo.
+ * As contas de vida e ataque ficam em {@link CriacaoDePersonagem}, que tem testes.
  *
- * @author User
+ * @author Mauricio Sangaletti
  */
 public class MontagemPersonagemRPG extends javax.swing.JFrame {
     
@@ -20,7 +18,7 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
     public MontagemPersonagemRPG() {
         initComponents();
         //Enter cria o personagem a partir de qualquer campo da janela
-        getRootPane().setDefaultButton(jButton1);
+        getRootPane().setDefaultButton(botaoCriar);
     }
 
     /**
@@ -32,48 +30,46 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jLabel3 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
-        jLabel4 = new javax.swing.JLabel();
-        jSlider1 = new javax.swing.JSlider();
-        jLabel5 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jCheckBox1 = new javax.swing.JCheckBox();
+        rotuloNome = new javax.swing.JLabel();
+        campoNome = new javax.swing.JTextField();
+        rotuloClasse = new javax.swing.JLabel();
+        comboClasse = new javax.swing.JComboBox<>();
+        rotuloRaca = new javax.swing.JLabel();
+        comboRaca = new javax.swing.JComboBox<>();
+        rotuloDificuldade = new javax.swing.JLabel();
+        sliderDificuldade = new javax.swing.JSlider();
+        rotuloItemRaro = new javax.swing.JLabel();
+        botaoCriar = new javax.swing.JButton();
+        checkItemRaro = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Criador de Personagem RPG");
 
-        jLabel1.setText("Nome");
+        rotuloNome.setText("Nome");
 
-        jLabel2.setText("Classe");
+        rotuloClasse.setText("Classe");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Guerreiro", "Mago", "Arqueiro" }));
-        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        comboClasse.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Guerreiro", "Mago", "Arqueiro" }));
 
-        jLabel3.setText("Raça");
+        rotuloRaca.setText("Raça");
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Humano", "Elfo", "Anão" }));
+        comboRaca.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Humano", "Elfo", "Anão" }));
 
-        jLabel4.setText("Nível de dificuldade");
+        rotuloDificuldade.setText("Nível de dificuldade");
 
-        jSlider1.setMajorTickSpacing(1);
-        jSlider1.setMaximum(5);
-        jSlider1.setMinimum(1);
-        jSlider1.setPaintLabels(true);
-        jSlider1.setPaintTicks(true);
-        jSlider1.setValue(1);
+        sliderDificuldade.setMajorTickSpacing(1);
+        sliderDificuldade.setMaximum(5);
+        sliderDificuldade.setMinimum(1);
+        sliderDificuldade.setPaintLabels(true);
+        sliderDificuldade.setPaintTicks(true);
+        sliderDificuldade.setValue(1);
 
-        jLabel5.setText("Item raro");
+        rotuloItemRaro.setText("Item raro");
 
-        jButton1.setText("Criar Personagem");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        botaoCriar.setText("Criar Personagem");
+        botaoCriar.addActionListener(this::botaoCriarActionPerformed);
 
-        jCheckBox1.setText("Sim (+20 de ataque, -30 de vida)");
-        jCheckBox1.addActionListener(this::jCheckBox1ActionPerformed);
+        checkItemRaro.setText("Sim (+20 de ataque, -30 de vida)");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -84,24 +80,24 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 50, Short.MAX_VALUE)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING))
+                            .addComponent(rotuloRaca, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(rotuloNome, javax.swing.GroupLayout.DEFAULT_SIZE, 50, Short.MAX_VALUE)
+                            .addComponent(rotuloClasse, javax.swing.GroupLayout.Alignment.LEADING))
                         .addGap(69, 69, 69)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(comboClasse, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(comboRaca, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(campoNome, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(rotuloItemRaro, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(rotuloDificuldade, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButton1)
+                            .addComponent(botaoCriar)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jSlider1, javax.swing.GroupLayout.DEFAULT_SIZE, 214, Short.MAX_VALUE)
-                                .addComponent(jCheckBox1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                                .addComponent(sliderDificuldade, javax.swing.GroupLayout.DEFAULT_SIZE, 214, Short.MAX_VALUE)
+                                .addComponent(checkItemRaro, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addGap(53, 53, 53))
         );
         layout.setVerticalGroup(
@@ -109,26 +105,26 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(rotuloNome, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(campoNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(rotuloClasse, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(comboClasse, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(rotuloRaca, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(comboRaca, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jSlider1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(rotuloDificuldade, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sliderDificuldade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jCheckBox1)
-                    .addComponent(jLabel5))
+                    .addComponent(checkItemRaro)
+                    .addComponent(rotuloItemRaro))
                 .addGap(18, 18, 18)
-                .addComponent(jButton1)
+                .addComponent(botaoCriar)
                 .addGap(17, 17, 17))
         );
 
@@ -136,99 +132,28 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
-
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void botaoCriarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoCriarActionPerformed
         //o actionPerformed é disparado pelo clique, pela barra de espaço e pelo Enter;
         //o mouseClicked, usado antes, só respondia ao mouse
-        //variável para guardar o nome do personagem
-        String nome = jTextField1.getText().strip();
-        //sem nome, o resumo sairia em branco: avisa e volta para o campo
-        if (nome.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Informe o nome do personagem.",
-                    "Nome obrigatório", JOptionPane.WARNING_MESSAGE);
-            jTextField1.requestFocusInWindow();
-            return;
+        try {
+            //as contas de vida e ataque ficam em CriacaoDePersonagem, que tem testes automatizados
+            Personagem personagem = CriacaoDePersonagem.criar(
+                    campoNome.getText(),
+                    (String) comboClasse.getSelectedItem(),
+                    (String) comboRaca.getSelectedItem(),
+                    sliderDificuldade.getValue(),
+                    checkItemRaro.isSelected());
+            //mensagem final apresentando o personagem criado e suas características: vida e ataque
+            JOptionPane.showMessageDialog(this, personagem.resumo(),
+                    "Personagem criado", JOptionPane.INFORMATION_MESSAGE);
+        } catch (IllegalArgumentException erro) {
+            //o único dado que o jogador consegue deixar inválido é o nome em branco:
+            //avisa e devolve o cursor para o campo
+            JOptionPane.showMessageDialog(this, erro.getMessage(),
+                    "Verifique os dados", JOptionPane.WARNING_MESSAGE);
+            campoNome.requestFocusInWindow();
         }
-        //variável para guarda a classe do herói escolhida no combobox1
-        String classe_heroi = jComboBox1.getSelectedItem().toString();
-        //variável escolhida para guardar a raca do heroi escolhida no combobox2
-        String raca_heroi = jComboBox2.getSelectedItem().toString();
-        //variaveis do ripo inteiro para trabalhar com a manipulação da força e do atque de nosso personagem
-        int vida = 100;
-        int ataque = 10;
-
-        //escolha caso: cada personagem escolhido possui vida e ataque com valores diferentes
-        switch (classe_heroi) {
-            case "Guerreiro":
-                vida = vida + 30;
-                ataque = ataque + 1;
-                break;
-            case "Mago":
-                ataque = ataque + 20;
-                vida = vida - 10;
-                break;
-            case "Arqueiro":
-                ataque = ataque + 10;
-                vida = vida + 10;
-                break;
-        }
-
-        //escolha caso para manipularmos a raça do heroi, pois trará consequências na vida e no ataque
-        switch (raca_heroi) {
-            case "Humano":
-                vida = vida + 5;
-                ataque = ataque + 5;
-                break;
-            case "Elfo":
-                ataque = ataque + 15;
-                vida = vida - 5;
-                break;
-            case "Anão":
-                vida = vida + 20;
-                ataque = ataque + 2;
-                break;
-        }
-        //variavel do tipo inteiro para pegarmos o nível de dificuldade escolhida pelo jogador no jslider1
-        int nivel_dificuldade = jSlider1.getValue();
-        // if/else para trabalharmos com cada nível de dificuldade e com suas consequências na vida e força do personagem
-        if (nivel_dificuldade == 1) {
-            vida = vida + 10;
-            ataque = ataque + 2;
-        } else if (nivel_dificuldade == 2) {
-            vida = vida + 20;
-            ataque = ataque + 4;
-        } else if (nivel_dificuldade == 3) {
-            vida = vida + 30;
-            ataque = ataque + 6;
-        } else if (nivel_dificuldade == 4) {
-            vida = vida + 40;
-            ataque = ataque + 8;
-        } else if (nivel_dificuldade == 5) {
-            vida = vida + 50;
-            ataque = ataque + 10;
-            }
-         //variável do tipo lógica para sabermos se a jcheckbox 1 (item raro) foi ou não selecionada
-         boolean item_raro = jCheckBox1.isSelected();
-         //para converter o texto em sim/não ou invés de aparecer false/true
-         String modo_texto = item_raro ? "Sim" : "Não";
-            //para dizermos as consequências de aderir a um item raro
-            if (item_raro == true) {
-                ataque = ataque + 20;
-                vida = vida - 30;
-        }
-        //mensagem final apresentando o personagem criado e suas características: vida e ataque
-        JOptionPane.showMessageDialog(this, "O nome escolhido do personagem é: " + nome  + "\n A Classe escolhida do herói é: "
-                + classe_heroi + " \n A Raça escolhida do Herói é: " + raca_heroi + "\n O nível de dificuldade escolhido é: " +
-                nivel_dificuldade + "\n Foi adicionado o item raro? " + modo_texto + "\n O total de vida do personagem é: " +
-                vida + "\n O total de ataque do personagem é: " + ataque);
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox1ActionPerformed
+    }//GEN-LAST:event_botaoCriarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -256,16 +181,16 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JCheckBox jCheckBox1;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JSlider jSlider1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JButton botaoCriar;
+    private javax.swing.JTextField campoNome;
+    private javax.swing.JCheckBox checkItemRaro;
+    private javax.swing.JComboBox<String> comboClasse;
+    private javax.swing.JComboBox<String> comboRaca;
+    private javax.swing.JLabel rotuloClasse;
+    private javax.swing.JLabel rotuloDificuldade;
+    private javax.swing.JLabel rotuloItemRaro;
+    private javax.swing.JLabel rotuloNome;
+    private javax.swing.JLabel rotuloRaca;
+    private javax.swing.JSlider sliderDificuldade;
     // End of variables declaration//GEN-END:variables
 }
