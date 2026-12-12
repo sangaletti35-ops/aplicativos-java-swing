@@ -19,6 +19,8 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
      */
     public MontagemPersonagemRPG() {
         initComponents();
+        //Enter cria o personagem a partir de qualquer campo da janela
+        getRootPane().setDefaultButton(jButton1);
     }
 
     /**
@@ -43,6 +45,7 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
         jCheckBox1 = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Criador de Personagem RPG");
 
         jLabel1.setText("Nome");
 
@@ -55,24 +58,21 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
 
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Humano", "Elfo", "Anão" }));
 
-        jLabel4.setText("Nível de difiucldade ");
+        jLabel4.setText("Nível de dificuldade");
 
         jSlider1.setMajorTickSpacing(1);
         jSlider1.setMaximum(5);
+        jSlider1.setMinimum(1);
         jSlider1.setPaintLabels(true);
         jSlider1.setPaintTicks(true);
+        jSlider1.setValue(1);
 
         jLabel5.setText("Item raro");
 
         jButton1.setText("Criar Personagem");
-        jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jButton1MouseClicked(evt);
-            }
-        });
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        jCheckBox1.setText("Item Raro");
+        jCheckBox1.setText("Sim (+20 de ataque, -30 de vida)");
         jCheckBox1.addActionListener(this::jCheckBox1ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -133,6 +133,7 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
@@ -140,17 +141,17 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox1ActionPerformed
-
-    private void jButton1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseClicked
-        // TODO add your handling code here:
+        //o actionPerformed é disparado pelo clique, pela barra de espaço e pelo Enter;
+        //o mouseClicked, usado antes, só respondia ao mouse
         //variável para guardar o nome do personagem
-        String nome = jTextField1.getText();
+        String nome = jTextField1.getText().strip();
+        //sem nome, o resumo sairia em branco: avisa e volta para o campo
+        if (nome.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Informe o nome do personagem.",
+                    "Nome obrigatório", JOptionPane.WARNING_MESSAGE);
+            jTextField1.requestFocusInWindow();
+            return;
+        }
         //variável para guarda a classe do herói escolhida no combobox1
         String classe_heroi = jComboBox1.getSelectedItem().toString();
         //variável escolhida para guardar a raca do heroi escolhida no combobox2
@@ -158,7 +159,7 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
         //variaveis do ripo inteiro para trabalhar com a manipulação da força e do atque de nosso personagem
         int vida = 100;
         int ataque = 10;
-        
+
         //escolha caso: cada personagem escolhido possui vida e ataque com valores diferentes
         switch (classe_heroi) {
             case "Guerreiro":
@@ -174,7 +175,7 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
                 vida = vida + 10;
                 break;
         }
-        
+
         //escolha caso para manipularmos a raça do heroi, pois trará consequências na vida e no ataque
         switch (raca_heroi) {
             case "Humano":
@@ -219,12 +220,15 @@ public class MontagemPersonagemRPG extends javax.swing.JFrame {
                 vida = vida - 30;
         }
         //mensagem final apresentando o personagem criado e suas características: vida e ataque
-        JOptionPane.showMessageDialog(null, "O nome escolhido do personagem é: " + nome  + "\n A Classe escolhida do herói é: " 
+        JOptionPane.showMessageDialog(this, "O nome escolhido do personagem é: " + nome  + "\n A Classe escolhida do herói é: "
                 + classe_heroi + " \n A Raça escolhida do Herói é: " + raca_heroi + "\n O nível de dificuldade escolhido é: " +
                 nivel_dificuldade + "\n Foi adicionado o item raro? " + modo_texto + "\n O total de vida do personagem é: " +
                 vida + "\n O total de ataque do personagem é: " + ataque);
-        
-    }//GEN-LAST:event_jButton1MouseClicked
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCheckBox1ActionPerformed
 
     /**
      * @param args the command line arguments
