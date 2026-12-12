@@ -1,0 +1,14 @@
+# Saída do build (Maven e NetBeans)
+target/
+build/
+dist/
+
+# Configurações locais de IDE
+nbproject/private/
+nbactions.xml
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
