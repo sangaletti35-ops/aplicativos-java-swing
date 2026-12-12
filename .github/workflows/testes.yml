@@ -1,0 +1,41 @@
+name: testes
+
+# Roda os testes do painel a cada push e pull request, no Java mais antigo
+# suportado (17) e no mais novo (25). Se algum teste falhar, o commit fica
+# marcado com um X vermelho no GitHub. Os testes não abrem janelas, então
+# rodam no servidor sem tela.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  painel-personagem-rpg:
+    name: Painel RPG - Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: painel-personagem-rpg
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [17, 25]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+          cache-dependency-path: painel-personagem-rpg/pom.xml
+
+      - name: Compilar, testar e gerar o jar
+        run: ./mvnw --batch-mode --no-transfer-progress verify
