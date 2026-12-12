@@ -10,14 +10,14 @@ import javax.swing.JOptionPane;
  *
  * @author User
  */
-public class MontagemPersonagemRPM extends javax.swing.JFrame {
+public class MontagemPersonagemRPG extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MontagemPersonagemRPM.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MontagemPersonagemRPG.class.getName());
 
     /**
-     * Creates new form MontagemPersonagemRPM
+     * Creates new form MontagemPersonagemRPG
      */
-    public MontagemPersonagemRPM() {
+    public MontagemPersonagemRPG() {
         initComponents();
     }
 
@@ -248,7 +248,7 @@ public class MontagemPersonagemRPM extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MontagemPersonagemRPM().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new MontagemPersonagemRPG().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
